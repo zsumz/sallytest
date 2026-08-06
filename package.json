@@ -1,0 +1,34 @@
+{
+  "name": "sallytest",
+  "version": "0.0.0",
+  "description": "Live acceptance fixture for Sallyport.",
+  "author": "zsumz <shawn@zsumz.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zsumz/sallytest.git"
+  },
+  "homepage": "https://github.com/zsumz/sallytest#readme",
+  "bugs": {
+    "url": "https://github.com/zsumz/sallytest/issues"
+  },
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "fixture"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "release:check": "npm test && npm pack --dry-run --json",
+    "release:smoke": "node smoke.mjs"
+  },
+  "license": "MIT"
+}
