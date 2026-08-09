@@ -1,7 +1,7 @@
 {
   "name": "sallytest",
-  "version": "0.0.1-alpha.0",
-  "description": "Live acceptance fixture for Sallyport.",
+  "version": "0.0.2-fixture.0",
+  "description": "Typed live acceptance fixture for Sallyport.",
   "author": "zsumz <shawn@zsumz.com>",
   "repository": {
     "type": "git",
@@ -12,28 +12,67 @@
     "url": "https://github.com/zsumz/sallytest/issues"
   },
   "type": "module",
-  "exports": "./index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "files": [
     "LICENSE",
     "README.md",
-    "index.js"
+    "SECURITY.md",
+    "dist/"
   ],
+  "packageManager": "npm@11.17.0",
   "engines": {
     "node": ">=22.18.0"
   },
+  "keywords": [
+    "acceptance-testing",
+    "npm",
+    "provenance",
+    "sallyport",
+    "staged-publishing",
+    "test-fixture",
+    "typescript"
+  ],
   "publishConfig": {
     "access": "public"
   },
   "sallyport": {
     "requiredStatusChecks": [
-      "Validate"
+      "Workflow syntax",
+      "Validate Linux / Node 22.x",
+      "Validate Linux / Node 24.x",
+      "Validate Linux / Node 26.x",
+      "Validate macOS / Node 22.x",
+      "Coverage gate"
     ]
   },
   "scripts": {
-    "test": "node test.mjs",
-    "release:check": "npm test && npm pack --dry-run --json",
-    "release:smoke": "node smoke.mjs",
+    "clean": "rm -rf dist coverage",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json && tsc -p scripts/tsconfig.json && tsc -p smoke/tsconfig.json",
+    "lint": "eslint src scripts smoke test",
+    "test": "npm run build && vitest run",
+    "coverage": "npm run build && vitest run --coverage",
+    "coverage:check": "npm run build && SALLYTEST_COVERAGE_CHECK=1 vitest run --coverage",
+    "package:check": "npm run build && node scripts/check-package.ts",
+    "validate": "npm run typecheck && npm run lint && npm test && npm run package:check",
+    "release:check": "npm run validate && npm run coverage:check",
+    "release:smoke": "node smoke/package.smoke.ts",
+    "prepack": "npm run build",
     "prepublishOnly": "node -e \"throw new Error('Publish sallytest only through .github/workflows/sallyport.yml.')\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "eslint": "^10.6.0",
+    "eslint-config-rubric": "^0.1.0-alpha.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.9"
   },
   "license": "MIT"
 }
