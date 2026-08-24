@@ -67,11 +67,11 @@
     "prepublishOnly": "node -e \"throw new Error('Publish sallytest only through .github/workflows/sallyport.yml.')\""
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.2.0",
     "@vitest/coverage-v8": "^4.1.9",
     "eslint": "^10.6.0",
     "eslint-config-rubric": "^0.1.0-alpha.0",
-    "typescript": "^5.9.0",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.9"
   },
   "license": "MIT"
